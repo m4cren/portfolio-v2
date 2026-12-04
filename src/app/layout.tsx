@@ -15,7 +15,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} — Software, Hardware & AI`, template: `%s | ${site.name}` },
+  title: "Let's connect",
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: { title: `${site.name} — Software, Hardware & AI`, description: site.description, url: "/", type: "website", siteName: site.name },
