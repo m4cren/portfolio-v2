@@ -18,9 +18,167 @@ export interface ProjectDetail {
   note?: string;
   technologies: string[];
   links: { label: string; url: string }[];
+  thumbnail?: ProjectThumbnailConfig;
+  gallery?: readonly ProjectMediaImage[];
 }
 
-export const projects: ProjectDetail[] = [
+export interface ProjectMediaImage {
+  src: string;
+  alt: string;
+  title: string;
+  width: number;
+  height: number;
+}
+
+export interface ProjectThumbnailLayer extends ProjectMediaImage {
+  layerClassName: string;
+  sizes?: string;
+}
+
+export interface ProjectThumbnailConfig {
+  variant: "bloo-pop" | "equity-os" | "metafeast" | "getlean" | "game-hub";
+  images: readonly ProjectThumbnailLayer[];
+}
+
+const blooPopMedia = {
+  landingPage: {
+    src: "/images/projects/bloo-pop/landing-page.jpg",
+    alt: "Bloo Pop landing page introducing the creator and fan platform",
+    title: "Landing page",
+    width: 917,
+    height: 1223,
+  },
+  creatorDashboard: {
+    src: "/images/projects/bloo-pop/creator-dashboard.jpg",
+    alt: "Bloo Pop creator dashboard with analytics and account summaries",
+    title: "Creator dashboard",
+    width: 916,
+    height: 1221,
+  },
+  messaging: {
+    src: "/images/projects/bloo-pop/messaging-interface.jpg",
+    alt: "Bloo Pop messaging interface with conversations and direct messages",
+    title: "Messaging interface",
+    width: 912,
+    height: 1207,
+  },
+  creatorProfile: {
+    src: "/images/projects/bloo-pop/creator-profile.jpg",
+    alt: "Bloo Pop creator profile with banner and post controls",
+    title: "Creator profile",
+    width: 917,
+    height: 722,
+  },
+} as const satisfies Record<string, ProjectMediaImage>;
+
+const equityOsMedia = {
+  equityDashboard: {
+    src: "/images/projects/equity-os/equity-dashboard.jpg",
+    alt: "Equity OS equity dashboard with account summary and performance chart",
+    title: "Equity dashboard",
+    width: 1920,
+    height: 1080,
+  },
+  tradeLog: {
+    src: "/images/projects/equity-os/trade-log-calendar.jpg",
+    alt: "Equity OS trade log calendar with weekly and monthly summaries",
+    title: "Trade log calendar",
+    width: 1920,
+    height: 1080,
+  },
+  financeTracker: {
+    src: "/images/projects/equity-os/finance-tracker.jpg",
+    alt: "Equity OS finance tracker dashboard with budget categories",
+    title: "Finance tracker",
+    width: 1920,
+    height: 1080,
+  },
+  productivityDashboard: {
+    src: "/images/projects/equity-os/productivity-dashboard.jpg",
+    alt: "Equity OS productivity dashboard with clock, tasks, and calendar",
+    title: "Productivity dashboard",
+    width: 1920,
+    height: 1080,
+  },
+  profileSettings: {
+    src: "/images/projects/equity-os/profile-settings.jpg",
+    alt: "Equity OS profile settings interface",
+    title: "Profile settings",
+    width: 1920,
+    height: 1080,
+  },
+} as const satisfies Record<string, ProjectMediaImage>;
+
+const metafeastMedia = {
+  restaurant: {
+    src: "/images/projects/metafeast/restaurant-interface.jpg",
+    alt: "Metafeast 3D restaurant interface with pending order controls",
+    title: "3D restaurant interface",
+    width: 1909,
+    height: 981,
+  },
+  tableConfirmation: {
+    src: "/images/projects/metafeast/table-confirmation.jpg",
+    alt: "Metafeast mobile table confirmation interface",
+    title: "Table confirmation",
+    width: 398,
+    height: 860,
+  },
+  orderManagement: {
+    src: "/images/projects/metafeast/order-management.jpg",
+    alt: "Metafeast order management interface showing an active order",
+    title: "Order management",
+    width: 1908,
+    height: 978,
+  },
+  adminAuthentication: {
+    src: "/images/projects/metafeast/admin-authentication.jpg",
+    alt: "Metafeast administrator authentication interface",
+    title: "Administrator authentication",
+    width: 1905,
+    height: 979,
+  },
+} as const satisfies Record<string, ProjectMediaImage>;
+
+const getLeanMedia = {
+  homepage: {
+    src: "/images/projects/getlean/homepage.jpg",
+    alt: "GetLean fitness coaching homepage",
+    title: "Homepage",
+    width: 916,
+    height: 1217,
+  },
+  aboutPage: {
+    src: "/images/projects/getlean/about-page.jpg",
+    alt: "GetLean fitness coaching about page",
+    title: "About page",
+    width: 912,
+    height: 1218,
+  },
+} as const satisfies Record<string, ProjectMediaImage>;
+
+const gameHubMedia = {
+  discovery: {
+    src: "/images/projects/game-hub/game-discovery.jpg",
+    alt: "Game Hub discovery interface with genre filters and game cards",
+    title: "Game discovery interface",
+    width: 798,
+    height: 1202,
+  },
+} as const satisfies Record<string, ProjectMediaImage>;
+
+const projectOrder = [
+  "equity-os",
+  "metafeast",
+  "getlean",
+  "game-hub",
+  "erythro-sensor",
+  "whos-that-bio",
+  "rivora-smart-villa",
+  "automatic-weight-sorting-system",
+] as const;
+
+const projectCatalog = [
   {
     "slug": "rivora-smart-villa",
     "title": "RIVORA — Smart Villa",
@@ -153,10 +311,22 @@ export const projects: ProjectDetail[] = [
     "title": "Equity OS",
     "category": "Personal project",
     "description": "A desktop financial-management and trading-journal application.",
-    "cover": {
-      "src": "/images/projects/equity-os/cover.png",
-      "alt": "Equity OS project cover"
+    "thumbnail": {
+      "variant": "equity-os",
+      "images": [
+        { ...equityOsMedia.financeTracker, "layerClassName": "equity-thumbnail-finance" },
+        { ...equityOsMedia.equityDashboard, "layerClassName": "equity-thumbnail-dashboard" },
+        { ...equityOsMedia.tradeLog, "layerClassName": "equity-thumbnail-trade-log" },
+        { ...equityOsMedia.productivityDashboard, "layerClassName": "equity-thumbnail-productivity" }
+      ]
     },
+    "gallery": [
+      equityOsMedia.financeTracker,
+      equityOsMedia.equityDashboard,
+      equityOsMedia.tradeLog,
+      equityOsMedia.productivityDashboard,
+      equityOsMedia.profileSettings
+    ],
     "scope": "Desktop application development",
     "timeline": "February – June 2026",
     "sectionLabel": "Project overview",
@@ -206,45 +376,17 @@ export const projects: ProjectDetail[] = [
     "links": []
   },
   {
-    "slug": "issue-tracker",
-    "title": "Issue Tracker",
-    "category": "Course project",
-    "description": "An issue-management application with authenticated workflows.",
-    "cover": {
-      "src": "/images/projects/issue-tracker/cover.png",
-      "alt": "Issue Tracker project cover"
-    },
-    "scope": "Web application development",
-    "timeline": "June 2025",
-    "sectionLabel": "Project overview",
-    "sectionHeading": "What it does.",
-    "highlights": [
-      "Authentication, filtering and pagination",
-      "Infinite scrolling and dynamic routing",
-      "Form validation"
-    ],
-    "technologies": [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Prisma",
-      "MySQL",
-      "NextAuth",
-      "Zod",
-      "React Query",
-      "React Hook Form"
-    ],
-    "links": []
-  },
-  {
     "slug": "game-hub",
     "title": "Game Hub",
     "category": "Course project",
     "description": "A responsive video-game discovery platform.",
-    "cover": {
-      "src": "/images/projects/game-hub/cover.png",
-      "alt": "Game Hub project cover"
+    "thumbnail": {
+      "variant": "game-hub",
+      "images": [
+        { ...gameHubMedia.discovery, "layerClassName": "gamehub-thumbnail-discovery" }
+      ]
     },
+    "gallery": [gameHubMedia.discovery],
     "scope": "Frontend development",
     "timeline": "May 2025",
     "sectionLabel": "Project overview",
@@ -267,10 +409,20 @@ export const projects: ProjectDetail[] = [
     "title": "Metafeast",
     "category": "Team software design project",
     "description": "An immersive 3D restaurant platform.",
-    "cover": {
-      "src": "/images/projects/metafeast/cover.png",
-      "alt": "Metafeast project cover"
+    "thumbnail": {
+      "variant": "metafeast",
+      "images": [
+        { ...metafeastMedia.restaurant, "layerClassName": "metafeast-thumbnail-restaurant" },
+        { ...metafeastMedia.tableConfirmation, "layerClassName": "metafeast-thumbnail-table" },
+        { ...metafeastMedia.orderManagement, "layerClassName": "metafeast-thumbnail-orders" }
+      ]
     },
+    "gallery": [
+      metafeastMedia.restaurant,
+      metafeastMedia.tableConfirmation,
+      metafeastMedia.orderManagement,
+      metafeastMedia.adminAuthentication
+    ],
     "scope": "Team project contribution",
     "timeline": "March – May 2025",
     "sectionLabel": "Project overview",
@@ -299,10 +451,14 @@ export const projects: ProjectDetail[] = [
     "title": "GetLean",
     "category": "Client project",
     "description": "A responsive fitness-coaching website.",
-    "cover": {
-      "src": "/images/projects/getlean/cover.png",
-      "alt": "GetLean project cover"
+    "thumbnail": {
+      "variant": "getlean",
+      "images": [
+        { ...getLeanMedia.homepage, "layerClassName": "getlean-thumbnail-home" },
+        { ...getLeanMedia.aboutPage, "layerClassName": "getlean-thumbnail-about" }
+      ]
     },
+    "gallery": [getLeanMedia.homepage, getLeanMedia.aboutPage],
     "scope": "Client website development",
     "timeline": "February 2025",
     "sectionLabel": "Project overview",
@@ -318,48 +474,35 @@ export const projects: ProjectDetail[] = [
       "EmailJS"
     ],
     "links": []
-  },
-  {
-    "slug": "ecare",
-    "title": "ECare — Health Information",
-    "category": "Academic Team Project",
-    "description": "An interactive health information application developed using Java and JavaFX as a first-year Computer Engineering team project.",
-    "overview": "ECare is an educational application designed to provide general health-related information through an interactive graphical user interface. The project introduced us to object-oriented programming, event-driven programming, graphical interface development, and collaborative software development.",
-    "cover": {
-      "src": "/images/projects/ecare/cover.png",
-      "alt": "ECare Health Information logo",
-      "revision": "5809116e34b0"
-    },
-    "scope": "Desktop Application Development",
-    "scopeLabel": "Category",
-    "timeline": "First Year (2023–2024)",
-    "sectionLabel": "Project overview",
-    "sectionHeading": "What it does.",
-    "highlights": [
-      "Interactive health information interface",
-      "JavaFX graphical user interface",
-      "Application navigation and user interaction",
-      "Terms and conditions"
-    ],
-    "technologies": [
-      "Java",
-      "JavaFX",
-      "Object-Oriented Programming",
-      "GUI Development"
-    ],
-    "links": []
   }
-];
+] satisfies ProjectDetail[];
+
+export const projects: ProjectDetail[] = projectOrder.map(slug => {
+  const project = projectCatalog.find(item => item.slug === slug);
+  if (!project) throw new Error(`Missing project data for ${slug}`);
+  return project;
+});
 
 export const blooPop: ProjectDetail = {
   "slug": "bloo-pop",
   "title": "Bloo Pop",
   "category": "Professional experience · Freelance",
   "description": "Frontend development for a creator-focused social platform.",
-  "cover": {
-    "src": "/images/projects/bloo-pop/cover.png",
-    "alt": "Bloo Pop project cover"
+  "thumbnail": {
+    "variant": "bloo-pop",
+    "images": [
+      { ...blooPopMedia.landingPage, "layerClassName": "bloopop-thumbnail-landing" },
+      { ...blooPopMedia.messaging, "layerClassName": "bloopop-thumbnail-messaging" },
+        { ...blooPopMedia.creatorDashboard, "layerClassName": "bloopop-thumbnail-dashboard" },
+        { ...blooPopMedia.creatorProfile, "layerClassName": "bloopop-thumbnail-profile" }
+    ]
   },
+  "gallery": [
+    blooPopMedia.landingPage,
+    blooPopMedia.creatorDashboard,
+    blooPopMedia.messaging,
+    blooPopMedia.creatorProfile
+  ],
   "scope": "Frontend Developer (Freelance)",
   "timeline": "September 2025 – Present",
   "sectionLabel": "Responsibilities",

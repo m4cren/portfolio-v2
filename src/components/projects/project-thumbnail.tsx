@@ -11,7 +11,7 @@ export interface ProjectThumbnailImage {
 
 interface ProjectThumbnailProps {
   images: readonly ProjectThumbnailImage[];
-  caption: string;
+  caption?: string;
   className?: string;
 }
 
@@ -32,7 +32,7 @@ export default function ProjectThumbnail({ images, caption, className }: Project
           </div>
         ))}
       </div>
-      <figcaption className="artnote">{caption}</figcaption>
+      {caption && <figcaption className="artnote">{caption}</figcaption>}
     </figure>
   );
 }

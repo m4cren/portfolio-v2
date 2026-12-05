@@ -1,5 +1,5 @@
 import Link from "next/link";
-import ProjectCover from "@/components/projects/project-cover";
+import ProjectCardVisual from "@/components/projects/project-card-visual";
 import ProjectThumbnail, { type ProjectThumbnailImage } from "@/components/projects/project-thumbnail";
 import { blooPop, projects } from "@/data/projects";
 
@@ -61,14 +61,14 @@ export default function SelectedWork() {
       </article>
       <div className="workgrid">
         <article className="workcard">
-          <ProjectCover project={blooPop} />
+          <ProjectCardVisual href="/experience/bloo-pop" project={blooPop} />
           <div className="label">Professional experience</div>
           <h3>Bloo Pop</h3>
           <p>Frontend development for a creator platform, including messaging, subscriptions, dashboards and user-facing features.</p>
           <Link className="textlink" href="/experience/bloo-pop">View experience ↗</Link>
         </article>
         <article className="workcard extra-work">
-          <ProjectCover project={equityOs} />
+          <ProjectCardVisual href="/projects/equity-os" project={equityOs} />
           <div className="label">Personal project</div>
           <h3>Equity OS</h3>
           <p>A desktop financial-management and trading-journal application.</p>

@@ -3069,3 +3069,595 @@ html.scroll-reveal-ready {
     transform: none;
   }
 }
+
+/* Project collection compositions */
+
+.project-card-visual {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(220px,24vw,280px);
+  overflow: hidden;
+  border: 1px solid #d5d5d2;
+  border-radius: 5px;
+  background: #e8e8e6;
+  transition: transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+
+.project-card-visual:hover,
+.project-card-visual:focus-visible {
+  border-color: #b7b7b3;
+  box-shadow: 0 14px 30px #1112;
+  transform: translateY(-2px);
+}
+
+.project-card-visual .project-cover,
+.project-card-visual .project-mark {
+  height: 100%;
+  border-radius: 0;
+}
+
+.project-card-thumbnail {
+  min-height: 100%;
+}
+
+.project-card-thumbnail .project-thumbnail-stage::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image:
+    linear-gradient(#9d9d991c 1px,transparent 1px),
+    linear-gradient(90deg,#9d9d991c 1px,transparent 1px);
+  background-size: 26px 26px;
+}
+
+.project-card-thumbnail .project-thumbnail-layer {
+  border-color: #bdbdb9;
+  border-radius: 5px;
+  box-shadow: 0 14px 30px #1114,0 3px 8px #1112;
+}
+
+.project-card-visual--bloo-pop {
+  background: #e8eef6;
+}
+
+.bloopop-thumbnail-landing {
+  z-index: 2;
+  top: -7%;
+  left: 29%;
+  width: 42%;
+  transform: rotate(-.7deg);
+}
+
+.bloopop-thumbnail-messaging {
+  z-index: 1;
+  top: 11%;
+  left: 4%;
+  width: 34%;
+  transform: rotate(-3.5deg);
+}
+
+.bloopop-thumbnail-dashboard {
+  z-index: 3;
+  top: 9%;
+  right: 4%;
+  width: 34%;
+  transform: rotate(3deg);
+}
+
+.bloopop-thumbnail-profile {
+  display: none;
+}
+
+.project-card-visual--equity-os {
+  background: #242424;
+  border-color: #3c3c3c;
+}
+
+.project-card-visual--equity-os .project-thumbnail-stage::before {
+  background-image:
+    linear-gradient(#ffffff0a 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff0a 1px,transparent 1px);
+}
+
+.equity-thumbnail-finance {
+  z-index: 1;
+  top: 9%;
+  left: 3%;
+  width: 61%;
+  transform: rotate(-1.6deg);
+}
+
+.equity-thumbnail-dashboard {
+  z-index: 2;
+  right: 3%;
+  bottom: 8%;
+  width: 59%;
+  transform: rotate(1.3deg);
+}
+
+.equity-thumbnail-trade-log {
+  z-index: 3;
+  top: 5%;
+  right: 7%;
+  width: 31%;
+  transform: rotate(2.4deg);
+}
+
+.equity-thumbnail-productivity {
+  z-index: 4;
+  bottom: 5%;
+  left: 8%;
+  width: 30%;
+  transform: rotate(-2.5deg);
+}
+
+.project-card-visual--metafeast {
+  background: #e6e1d8;
+}
+
+.metafeast-thumbnail-restaurant {
+  z-index: 1;
+  top: 9%;
+  left: 3%;
+  width: 76%;
+  transform: rotate(-1.3deg);
+}
+
+.metafeast-thumbnail-table {
+  z-index: 3;
+  top: 6%;
+  right: 5%;
+  width: 18%;
+  transform: rotate(2.8deg);
+}
+
+.metafeast-thumbnail-orders {
+  z-index: 2;
+  right: 2%;
+  bottom: 7%;
+  width: 47%;
+  transform: rotate(1.2deg);
+}
+
+.project-card-visual--getlean {
+  background: #dedede;
+}
+
+.getlean-thumbnail-home {
+  z-index: 2;
+  top: 5%;
+  left: 12%;
+  width: 43%;
+  transform: rotate(-3deg);
+}
+
+.getlean-thumbnail-about {
+  z-index: 1;
+  top: 11%;
+  right: 12%;
+  width: 43%;
+  transform: rotate(3deg);
+}
+
+.project-card-visual--game-hub {
+  background: #ededeb;
+}
+
+.gamehub-thumbnail-discovery {
+  z-index: 1;
+  top: -11%;
+  left: 21%;
+  width: 58%;
+  transform: rotate(-1.2deg);
+}
+
+#projectsPage .project-collection-grid {
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: clamp(20px,2vw,24px);
+  align-items: stretch;
+}
+
+#projectsPage .project-collection-card {
+  position: relative;
+  grid-column: span 2;
+  min-height: clamp(480px,36vw,520px);
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: #202020;
+  isolation: isolate;
+}
+
+#projectsPage .project-collection-card--lead {
+  grid-column: span 4;
+}
+
+#projectsPage .project-collection-card--side,
+#projectsPage .project-collection-card--third {
+  grid-column: span 2;
+}
+
+#projectsPage .project-collection-card--half {
+  grid-column: span 3;
+}
+
+#projectsPage .project-collection-card::after {
+  position: absolute;
+  z-index: 1;
+  inset: 35% 0 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(to bottom,transparent,#08080870 38%,#080808e8 100%);
+}
+
+#projectsPage .project-collection-card .project-card-visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+#projectsPage .project-collection-card .project-card-thumbnail,
+#projectsPage .project-collection-card .project-thumbnail-stage {
+  min-height: 100%;
+}
+
+#projectsPage .project-collection-card .project-thumbnail-stage {
+  transition: transform .35s ease;
+}
+
+#projectsPage .project-collection-card:hover .project-thumbnail-stage {
+  transform: scale(1.012);
+}
+
+#projectsPage .project-collection-card .project-thumbnail-stage::before,
+#projectsPage .project-collection-card .artnote {
+  display: none;
+}
+
+#projectsPage .project-collection-card .project-thumbnail-layer {
+  border-color: #ffffff26;
+  border-radius: 6px;
+  box-shadow: 0 22px 44px #08080852,0 5px 14px #08080830;
+}
+
+#projectsPage .project-collection-card .project-cover,
+#projectsPage .project-collection-card .project-mark {
+  height: 100%;
+  background: #d8d8d5;
+}
+
+#projectsPage .project-collection-card .project-cover-image {
+  padding: clamp(24px,4vw,54px);
+  object-fit: contain;
+}
+
+.project-collection-overlay {
+  position: absolute;
+  z-index: 2;
+  left: clamp(24px,3vw,38px);
+  bottom: clamp(24px,3vw,36px);
+  display: flex;
+  max-width: calc(100% - 48px);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  color: #fff;
+  pointer-events: none;
+}
+
+.project-collection-overlay .label {
+  color: #d2d2cf;
+  font-size: 13px;
+  letter-spacing: .06em;
+}
+
+.project-collection-overlay h3 {
+  max-width: 650px;
+  color: #fff;
+  font-size: clamp(28px,3.1vw,42px);
+  line-height: 1.03;
+  letter-spacing: -.045em;
+}
+
+.project-collection-card--side .project-collection-overlay h3,
+.project-collection-card--third .project-collection-overlay h3 {
+  font-size: clamp(27px,2.25vw,34px);
+}
+
+.project-collection-cta {
+  display: inline-flex;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 10px 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: auto;
+  transition: background-color .2s ease,transform .2s ease;
+}
+
+#projectsPage .project-card-visual:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+}
+
+.project-collection-cta:hover,
+.project-collection-cta:focus-visible {
+  background: #e5e5e2;
+  transform: translateY(-1px);
+}
+
+#projectsPage .project-card-visual--bloo-pop {
+  background: #bfc1c3;
+}
+
+#projectsPage .bloopop-thumbnail-landing {
+  top: -15%;
+  left: 32%;
+  width: 37%;
+  transform: rotate(-5deg);
+}
+
+#projectsPage .bloopop-thumbnail-messaging {
+  top: -12%;
+  left: -4%;
+  width: 38%;
+  transform: rotate(-9deg);
+}
+
+#projectsPage .bloopop-thumbnail-dashboard {
+  top: -10%;
+  right: -4%;
+  width: 38%;
+  transform: rotate(8deg);
+}
+
+#projectsPage .bloopop-thumbnail-profile {
+  z-index: 4;
+  right: 20%;
+  bottom: -19%;
+  display: block;
+  width: 55%;
+  transform: rotate(-3deg);
+}
+
+#projectsPage .project-card-visual--equity-os {
+  background: #171717;
+}
+
+#projectsPage .equity-thumbnail-finance {
+  top: -2%;
+  left: -18%;
+  width: 112%;
+  transform: rotate(-3deg);
+}
+
+#projectsPage .equity-thumbnail-dashboard {
+  right: -20%;
+  bottom: -2%;
+  width: 112%;
+  transform: rotate(2.5deg);
+}
+
+#projectsPage .equity-thumbnail-trade-log {
+  top: 27%;
+  right: -8%;
+  width: 94%;
+  transform: rotate(2deg);
+}
+
+#projectsPage .equity-thumbnail-productivity {
+  bottom: 9%;
+  left: -8%;
+  width: 92%;
+  transform: rotate(-2deg);
+}
+
+#projectsPage .project-card-visual--metafeast {
+  background: #c4c1bb;
+}
+
+#projectsPage .metafeast-thumbnail-restaurant {
+  top: 3%;
+  left: -11%;
+  width: 121%;
+  transform: rotate(-2deg);
+}
+
+#projectsPage .metafeast-thumbnail-table {
+  top: 20%;
+  right: 4%;
+  width: 38%;
+  transform: rotate(4deg);
+}
+
+#projectsPage .metafeast-thumbnail-orders {
+  right: -14%;
+  bottom: 2%;
+  width: 116%;
+  transform: rotate(2deg);
+}
+
+#projectsPage .project-card-visual--getlean {
+  background: #262626;
+}
+
+#projectsPage .getlean-thumbnail-home {
+  top: -10%;
+  left: -3%;
+  width: 65%;
+  transform: rotate(-5deg);
+}
+
+#projectsPage .getlean-thumbnail-about {
+  top: 4%;
+  right: -3%;
+  width: 65%;
+  transform: rotate(5deg);
+}
+
+#projectsPage .project-card-visual--game-hub {
+  background: #d7d7d3;
+}
+
+#projectsPage .gamehub-thumbnail-discovery {
+  top: -15%;
+  left: 7%;
+  width: 86%;
+  transform: rotate(-1.5deg);
+}
+
+.project-detail-lead {
+  display: grid;
+  width: 100%;
+  height: clamp(260px,36vw,430px);
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #d5d5d2;
+  border-radius: 6px;
+  background: #ececea;
+}
+
+.project-detail-lead img {
+  width: 100%;
+  height: 100%;
+  padding: clamp(14px,2vw,24px);
+  object-fit: contain;
+}
+
+.project-interface-gallery .sectionhead {
+  align-items: start;
+}
+
+.project-interface-gallery .sectionhead>p {
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.project-interface-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(22px,3vw,34px);
+  align-items: start;
+}
+
+.project-interface-item {
+  min-width: 0;
+  margin: 0;
+}
+
+.project-interface-item--portrait {
+  width: min(100%,440px);
+  justify-self: center;
+}
+
+.project-interface-preview {
+  background: #ececea;
+  box-shadow: 0 12px 28px #1112,0 2px 7px #1111;
+}
+
+.project-interface-preview img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.project-interface-item figcaption {
+  margin-top: 12px;
+  color: #5f5f5b;
+  font-size: 13px;
+}
+
+@media (max-width:1000px) {
+  #projectsPage .project-collection-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+  }
+
+  #projectsPage .project-collection-card,
+  #projectsPage .project-collection-card--side,
+  #projectsPage .project-collection-card--third,
+  #projectsPage .project-collection-card--half {
+    grid-column: span 1;
+    min-height: clamp(420px,52vw,480px);
+  }
+
+  #projectsPage .project-collection-card--lead {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width:700px) {
+  .project-card-visual {
+    height: clamp(220px,65vw,300px);
+  }
+
+  #projectsPage .project-collection-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  #projectsPage .project-collection-card,
+  #projectsPage .project-collection-card--lead,
+  #projectsPage .project-collection-card--side,
+  #projectsPage .project-collection-card--third,
+  #projectsPage .project-collection-card--half {
+    grid-column: 1;
+    min-height: clamp(380px,118vw,460px);
+  }
+
+  .project-collection-overlay {
+    right: 22px;
+    left: 22px;
+    bottom: 22px;
+    max-width: none;
+  }
+
+  .project-collection-overlay h3,
+  .project-collection-card--side .project-collection-overlay h3,
+  .project-collection-card--third .project-collection-overlay h3 {
+    font-size: clamp(28px,9vw,36px);
+  }
+
+  .project-detail-lead {
+    height: clamp(230px,72vw,340px);
+  }
+
+  .project-interface-gallery .sectionhead>p {
+    display: block;
+  }
+
+  .project-interface-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .project-card-visual {
+    transition: none;
+  }
+
+  .project-card-visual:hover,
+  .project-card-visual:focus-visible {
+    transform: none;
+  }
+
+  #projectsPage .project-collection-card:hover .project-thumbnail-stage,
+  .project-collection-cta:hover,
+  .project-collection-cta:focus-visible {
+    transform: none;
+  }
+}
