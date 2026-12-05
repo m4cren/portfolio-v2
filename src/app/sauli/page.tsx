@@ -7,6 +7,7 @@ import EngineeringDisciplines from "@/components/sauli/engineering-disciplines";
 import AiIntegration from "@/components/sauli/ai-integration";
 import SystemArchitecture from "@/components/sauli/system-architecture";
 import SystemWorkflow from "@/components/sauli/system-workflow";
+import SoftwareInterfaces from "@/components/sauli/software-interfaces";
 import EngineeringDocumentation from "@/components/sauli/engineering-documentation";
 import PersonalContribution from "@/components/sauli/personal-contribution";
 import ThesisTeam from "@/components/sauli/thesis-team";
@@ -25,6 +26,7 @@ export default function SauliPage() {
       <AiIntegration />
       <SystemArchitecture />
       <SystemWorkflow />
+      <SoftwareInterfaces />
       <EngineeringDocumentation />
       <PersonalContribution />
       <ThesisTeam />

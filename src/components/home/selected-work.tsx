@@ -1,7 +1,34 @@
 import Link from "next/link";
-import AssetImage from "@/components/asset-image";
 import ProjectCover from "@/components/projects/project-cover";
+import ProjectThumbnail, { type ProjectThumbnailImage } from "@/components/projects/project-thumbnail";
 import { blooPop, projects } from "@/data/projects";
+
+const sauliScreenshots = [
+  {
+    src: "/images/sauli/1-homepage.png",
+    alt: "SAULI kiosk interface offering found-item scanning and item retrieval",
+    width: 1501,
+    height: 1048,
+    layerClassName: "sauli-thumbnail-kiosk",
+    sizes: "(max-width: 600px) 72vw, 38vw",
+  },
+  {
+    src: "/images/sauli-cabinet.png",
+    alt: "SAULI 3D cabinet render with illuminated storage compartments and open access doors",
+    width: 1448,
+    height: 1086,
+    layerClassName: "sauli-thumbnail-cabinet",
+    sizes: "(max-width: 600px) 62vw, 31vw",
+  },
+  {
+    src: "/images/sauli/compartment-position.png",
+    alt: "SAULI mobile interface showing a verified compartment position",
+    width: 853,
+    height: 1844,
+    layerClassName: "sauli-thumbnail-mobile",
+    sizes: "(max-width: 600px) 27vw, 13vw",
+  },
+] satisfies readonly ProjectThumbnailImage[];
 
 export default function SelectedWork() {
   const equityOs = projects.find(project => project.slug === "equity-os")!;
@@ -24,7 +51,13 @@ export default function SelectedWork() {
           <div className="tags"><span className="tag">Embedded systems</span><span className="tag">IoT</span><span className="tag">PCB design</span><span className="tag">AI</span></div>
           <Link className="textlink" href="/sauli">Explore the engineering case study ↗</Link>
         </div>
-        <Link aria-label="Explore SAULI" className="art" href="/sauli"><AssetImage asset="sauli-cabinet" alt="SAULI cabinet design render with open doors and compartment lighting, isolated from background" className="cabinet-render" /><span className="artnote">SAULI / CABINET RENDER</span></Link>
+        <Link aria-label="Explore SAULI" className="art sauli-interface-panel" href="/sauli">
+          <ProjectThumbnail
+            caption="SAULI / INTEGRATED HARDWARE & SOFTWARE"
+            className="sauli-project-thumbnail"
+            images={sauliScreenshots}
+          />
+        </Link>
       </article>
       <div className="workgrid">
         <article className="workcard">

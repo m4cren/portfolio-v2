@@ -10,7 +10,7 @@ const groups: [string, number][] = [
   [".experience, .overview > div, .contact > div, .contact > .btn", 0],
   [".casehero > h1, .casehero > .label, .casehero > h2, .casehero > p, .casehero > .tags", 45],
   [".caseart, .metrics, .discipline, .ai-copy, .ai-flow, .ai-note, .architecture", 0],
-  [".workflow > .step, .docs > .doc", 65],
+  [".workflow > .step, .docs > .doc, .software-interface-grid > .software-interface-card", 65],
   [".cap-top > .label, .cap-top > h1, .cap-top > p, .cap-top > .cap-index", 45],
   [".study-grid > .study-card, .service-grid > .service-detail", 65],
   [".cap-proof, .detail-body > div, .detail-meta > div", 0],
