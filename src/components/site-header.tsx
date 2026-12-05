@@ -16,61 +16,70 @@ const mobileLinks = [
 
 export default function SiteHeader() {
   const pathname = usePathname();
+  return <HeaderNavigation key={pathname} pathname={pathname} />;
+}
+
+function HeaderNavigation({ pathname }: { pathname: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const panelRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDialogElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const scrollPosition = useRef<number | null>(null);
   const workActive = pathname.startsWith("/projects") || pathname.startsWith("/experience");
+
+  const closeMenu = () => {
+    const panel = panelRef.current;
+    if (panel?.open) panel.close();
+    document.documentElement.classList.remove("mobile-menu-open");
+    document.body.classList.remove("mobile-menu-open");
+    if (scrollPosition.current !== null) {
+      window.scrollTo({ top: scrollPosition.current, behavior: "instant" });
+      scrollPosition.current = null;
+    }
+    setMenuOpen(false);
+  };
 
   useEffect(() => {
     if (!menuOpen) return;
-
     const panel = panelRef.current;
-    const toggle = toggleRef.current;
-    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const focusable = panel?.querySelectorAll<HTMLElement>(
-      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-    );
-    const first = focusable?.[0];
-    const last = focusable?.[focusable.length - 1];
-    const previousHtmlOverflow = document.documentElement.style.overflow;
-    const previousBodyOverflow = document.body.style.overflow;
+    const media = window.matchMedia("(max-width: 700px)");
+    if (!panel || !media.matches) return;
 
+    // A modal dialog is placed in the browser top layer, outside the sticky
+    // header's backdrop-filter containing block, even on a scrolled route.
+    scrollPosition.current = window.scrollY;
+    if (!panel.open) panel.showModal();
     document.documentElement.classList.add("mobile-menu-open");
     document.body.classList.add("mobile-menu-open");
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
+    closeRef.current?.focus({ preventScroll: true });
 
-    const focusTimer = window.setTimeout(() => first?.focus({ preventScroll: true }), 80);
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setMenuOpen(false);
-        return;
-      }
-      if (event.key !== "Tab" || !first || !last) return;
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.clearTimeout(focusTimer);
-      document.removeEventListener("keydown", handleKeyDown);
+    const dismiss = () => {
+      if (panel.open) panel.close();
       document.documentElement.classList.remove("mobile-menu-open");
       document.body.classList.remove("mobile-menu-open");
-      document.documentElement.style.overflow = previousHtmlOverflow;
-      document.body.style.overflow = previousBodyOverflow;
-      if (previousFocus?.isConnected) previousFocus.focus();
-      else toggle?.focus();
+      if (scrollPosition.current !== null) {
+        window.scrollTo({ top: scrollPosition.current, behavior: "instant" });
+        scrollPosition.current = null;
+      }
+      setMenuOpen(false);
+    };
+    const handleResize = () => { if (!media.matches) dismiss(); };
+    media.addEventListener("change", handleResize);
+    window.addEventListener("popstate", dismiss);
+    window.addEventListener("hashchange", dismiss);
+    window.addEventListener("pagehide", dismiss);
+
+    return () => {
+      media.removeEventListener("change", handleResize);
+      window.removeEventListener("popstate", dismiss);
+      window.removeEventListener("hashchange", dismiss);
+      window.removeEventListener("pagehide", dismiss);
+      if (panel.open) panel.close();
+      document.documentElement.classList.remove("mobile-menu-open");
+      document.body.classList.remove("mobile-menu-open");
+      scrollPosition.current = null;
     };
   }, [menuOpen]);
-
-  const closeMenu = () => setMenuOpen(false);
 
   return (
     <header className="nav">
@@ -86,9 +95,10 @@ export default function SiteHeader() {
         <button
           aria-controls="mobile-navigation"
           aria-expanded={menuOpen}
+          aria-haspopup="dialog"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           className="menu-toggle"
-          onClick={() => setMenuOpen(open => !open)}
+          onClick={() => setMenuOpen(true)}
           ref={toggleRef}
           type="button"
         >
@@ -99,34 +109,57 @@ export default function SiteHeader() {
           </svg>
         </button>
       </div>
-      <nav
-        aria-hidden={!menuOpen}
+      <dialog
         aria-label="Mobile navigation"
-        className={menuOpen ? "mobile-menu is-open" : "mobile-menu"}
+        className="mobile-menu"
         id="mobile-navigation"
+        onCancel={event => { event.preventDefault(); closeMenu(); }}
         ref={panelRef}
       >
-        <div className="wrap mobile-menu-inner">
+        <div className="mobile-menu-header">
+          <div className="wrap nav-shell">
+            <Link className="brand" href="/" onClick={closeMenu}>Rainier Reyes<span>.</span></Link>
+            <button
+              aria-label="Close navigation menu"
+              className="menu-toggle mobile-menu-close"
+              onClick={() => { closeMenu(); toggleRef.current?.focus({ preventScroll: true }); }}
+              ref={closeRef}
+              type="button"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path className="menu-line" d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <nav aria-label="Mobile menu links" className="wrap mobile-menu-inner">
           <div className="label">Menu</div>
           <div className="mobile-menu-links">
             {mobileLinks.map((link, index) => (
-              <Link href={link.href} key={link.label} onClick={closeMenu} style={{ "--menu-index": index } as CSSProperties}>
-                <span>{link.label}</span>
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
-              </Link>
+              link.href.includes("#") ? (
+                <a href={link.href} key={link.label} onClick={closeMenu} style={{ "--menu-index": index } as CSSProperties}>
+                  <span>{link.label}</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
+                </a>
+              ) : (
+                <Link href={link.href} key={link.label} onClick={closeMenu} style={{ "--menu-index": index } as CSSProperties}>
+                  <span>{link.label}</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
+                </Link>
+              )
             ))}
           </div>
           <a className="btn mobile-menu-cv" href="/documents/Rainier_Reyes_CV.pdf" onClick={closeMenu} rel="noopener noreferrer" target="_blank">View CV</a>
           <div className="mobile-menu-socials" aria-label="Social links">
             {[...contact.professional, ...contact.socials].map(item => (
-              <a aria-label={item.label} href={item.href} key={item.label} rel="noopener noreferrer" target="_blank">
+              <a aria-label={item.label} href={item.href} key={item.label} onClick={closeMenu} rel="noopener noreferrer" target="_blank">
                 <ContactIcon icon={item.icon} />
               </a>
             ))}
-            <a aria-label="Email" href={contact.email.href}><ContactIcon icon="mail" /></a>
+            <a aria-label="Email" href={contact.email.href} onClick={closeMenu}><ContactIcon icon="mail" /></a>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </dialog>
     </header>
   );
 }
