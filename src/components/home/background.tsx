@@ -18,7 +18,7 @@ export default function Background() {
             <li>Integration, debugging and workflow improvements</li>
             <li>Collaborative development using version control</li>
           </ul>
-          <Link className="textlink" href="/experience/bloo-pop">View experience ↗</Link>
+          <Link className="textlink" href="/experience/bloo-pop">View experience</Link>
         </div>
       </div>
       <div className="experience">

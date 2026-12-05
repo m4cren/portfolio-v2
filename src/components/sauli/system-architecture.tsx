@@ -1,3 +1,14 @@
+function Connection({ label }: { label?: string }) {
+  return (
+    <div className="architecture-connection" aria-hidden="true">
+      <svg viewBox="0 0 18 34">
+        <path d="M9 2v30M5 6l4-4 4 4M5 28l4 4 4-4" />
+      </svg>
+      {label && <small>{label}</small>}
+    </div>
+  );
+}
+
 export default function SystemArchitecture() {
   return (
     <section className="section">
@@ -9,16 +20,16 @@ export default function SystemArchitecture() {
       </div>
       <div className="architecture">
         <div className="node">Web application<small>Next.js · Vercel · Client / Kiosk / Admin</small></div>
-        <div className="arrow">↕</div>
+        <Connection />
         <div className="node">Backend services<small>FastAPI · Supabase · Ollama</small></div>
-        <div className="arrow">↕</div>
+        <Connection />
         <div className="archgrid">
           <div className="node">Raspberry Pi 4<small>Linux · Camera · GPIO · Kiosk</small></div>
           <div className="node">Door &amp; actuator circuits<small>Locks · Reed sensors · Buzzer</small></div>
         </div>
-        <div className="arrow">↕ <small style={{"fontSize": "11px"}}>UART</small></div>
+        <Connection label="UART" />
         <div className="node">ESP32-S3<small>Firmware · Sensors · Shift registers</small></div>
-        <div className="arrow">↕</div>
+        <Connection />
         <div className="archgrid">
           <div className="node">Presence detection<small>HX711/load-cell integration</small></div>
           <div className="node">Compartment lighting<small>12 controlled channels</small></div>

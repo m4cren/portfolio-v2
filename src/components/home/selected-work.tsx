@@ -49,7 +49,7 @@ export default function SelectedWork() {
           <h3>Secured Automated Unit for Lost Items</h3>
           <p>An AI-powered lost-and-found system developed as a multidisciplinary Computer Engineering thesis, integrating intelligent software, custom electronics and embedded hardware into a connected physical platform.</p>
           <div className="tags"><span className="tag">Embedded systems</span><span className="tag">IoT</span><span className="tag">PCB design</span><span className="tag">AI</span></div>
-          <Link className="textlink" href="/sauli">Explore the engineering case study ↗</Link>
+          <Link className="textlink" href="/sauli">Explore the engineering case study</Link>
         </div>
         <Link aria-label="Explore SAULI" className="art sauli-interface-panel" href="/sauli">
           <ProjectThumbnail
@@ -65,17 +65,17 @@ export default function SelectedWork() {
           <div className="label">Professional experience</div>
           <h3>Bloo Pop</h3>
           <p>Frontend development for a creator platform, including messaging, subscriptions, dashboards and user-facing features.</p>
-          <Link className="textlink" href="/experience/bloo-pop">View experience ↗</Link>
+          <Link className="textlink" href="/experience/bloo-pop">View experience</Link>
         </article>
         <article className="workcard extra-work">
           <ProjectCardVisual href="/projects/automatic-weight-sorting-system" project={automaticWeightSorter} />
           <div className="label">Academic embedded systems project</div>
           <h3>Automatic Weight Sorting System</h3>
           <p>An ESP32-based prototype for automated package weighing, classification and mechanical sorting.</p>
-          <Link className="textlink" href="/projects/automatic-weight-sorting-system">View project ↗</Link>
+          <Link className="textlink" href="/projects/automatic-weight-sorting-system">View project</Link>
         </article>
       </div>
-      <div className="all-work-link"><Link className="btn secondary" href="/projects">View all projects ↗</Link></div>
+      <div className="all-work-link"><Link className="btn secondary" href="/projects">View all projects</Link></div>
     </section>
   );
 }

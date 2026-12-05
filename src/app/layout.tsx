@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import SiteHeader from "@/components/site-header";
@@ -21,6 +21,13 @@ export const metadata: Metadata = {
   openGraph: { title: `${site.name} — Software, Hardware & AI`, description: site.description, url: "/", type: "website", siteName: site.name },
   twitter: { card: "summary", title: site.name, description: site.description },
   robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0b0b0b",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -7,6 +7,8 @@ export interface ProjectDetail {
   cover?: {
     src: string;
     alt: string;
+    width: number;
+    height: number;
     revision?: string;
   };
   scope: string;
@@ -41,38 +43,17 @@ export interface ProjectThumbnailLayer extends ProjectMediaImage {
 }
 
 export interface ProjectThumbnailConfig {
-  variant: "bloo-pop" | "equity-os" | "metafeast" | "getlean" | "game-hub" | "automatic-weight-sorting-system";
+  variant: "bloo-pop" | "equity-os" | "metafeast" | "getlean" | "game-hub" | "automatic-weight-sorting-system" | "rivora-smart-villa" | "whos-that-bio";
   images: readonly ProjectThumbnailLayer[];
 }
 
 const blooPopMedia = {
-  landingPage: {
-    src: "/images/projects/bloo-pop/landing-page.jpg",
-    alt: "Bloo Pop landing page introducing the creator and fan platform",
-    title: "Landing page",
-    width: 917,
-    height: 1223,
-  },
-  creatorDashboard: {
-    src: "/images/projects/bloo-pop/creator-dashboard.jpg",
-    alt: "Bloo Pop creator dashboard with analytics and account summaries",
-    title: "Creator dashboard",
-    width: 916,
-    height: 1221,
-  },
-  messaging: {
-    src: "/images/projects/bloo-pop/messaging-interface.jpg",
-    alt: "Bloo Pop messaging interface with conversations and direct messages",
-    title: "Messaging interface",
-    width: 912,
-    height: 1207,
-  },
-  creatorProfile: {
-    src: "/images/projects/bloo-pop/creator-profile.jpg",
-    alt: "Bloo Pop creator profile with banner and post controls",
-    title: "Creator profile",
-    width: 917,
-    height: 722,
+  logo: {
+    src: "/images/projects/bloo-pop/logo.png",
+    alt: "Bloo Pop logo",
+    title: "Bloo Pop logo",
+    width: 1920,
+    height: 1080,
   },
 } as const satisfies Record<string, ProjectMediaImage>;
 
@@ -173,6 +154,27 @@ const gameHubMedia = {
 } as const satisfies Record<string, ProjectMediaImage>;
 
 const rivoraMedia = {
+  villa: {
+    src: "/images/projects/rivora-smart-villa/villa-cutout.png",
+    alt: "Background-removed presentation of the RIVORA miniature villa and landscaping",
+    title: "Villa model — edited cutout",
+    width: 1122,
+    height: 1402,
+  },
+  garden: {
+    src: "/images/projects/rivora-smart-villa/garden-cutout.png",
+    alt: "Background-removed presentation of the miniature garden, lamp and pond",
+    title: "Garden details — edited cutout",
+    width: 1122,
+    height: 1402,
+  },
+  render: {
+    src: "/images/projects/rivora-smart-villa/cover.png",
+    alt: "Original RIVORA Smart Villa project render",
+    title: "Original project render",
+    width: 1086,
+    height: 1448,
+  },
   projectBoard: {
     src: "/images/projects/rivora-smart-villa/project-board.png",
     alt: "RIVORA Smart Villa project board showing the physical model, floor plans, controller board, objectives, and hardware components",
@@ -239,15 +241,24 @@ const projectCatalog = [
     "description": "An ESP32-powered smart villa miniature integrating wireless control, automated lighting, ventilation, and motorized mechanisms into a functional architectural model.",
     "overview": "RIVORA is a two-story smart villa miniature that demonstrates the integration of embedded electronics, wireless communication, smart-home automation, and physical model construction. The system uses an ESP32 to coordinate lighting, ventilation, sliding mechanisms, and an OLED display through mobile commands.",
     "cover": {
-      "src": "/images/projects/rivora-smart-villa/cover.png",
-      "alt": "RIVORA Smart Villa project cover",
-      "revision": "5f2eaab8a274"
+      "src": rivoraMedia.villa.src,
+      "alt": rivoraMedia.villa.alt,
+      "width": rivoraMedia.villa.width,
+      "height": rivoraMedia.villa.height
     },
-    "gallery": [rivoraMedia.projectBoard],
+    "thumbnail": {
+      "variant": "rivora-smart-villa",
+      "images": [
+        { ...rivoraMedia.villa, "layerClassName": "project-thumbnail-cover-tile" },
+        { ...rivoraMedia.garden, "layerClassName": "project-thumbnail-cover-tile" },
+        { ...rivoraMedia.render, "layerClassName": "project-thumbnail-cover-tile" }
+      ]
+    },
+    "gallery": [rivoraMedia.villa, rivoraMedia.garden, rivoraMedia.render, rivoraMedia.projectBoard],
     "galleryPresentation": {
       "label": "Project documentation",
-      "heading": "Design and hardware overview.",
-      "description": "The original RIVORA project board documents the completed architectural model, floor plans, custom controller board, objectives, and integrated hardware. Select the image to view it at full resolution."
+      "heading": "Villa model and hardware overview.",
+      "description": "Background-removed presentation images, the original project render, and the project board documenting the physical model, floor plans, controller board, objectives, and integrated hardware. Select an image to view it at full resolution."
     },
     "scope": "Embedded Systems & IoT",
     "scopeLabel": "Category",
@@ -277,7 +288,7 @@ const projectCatalog = [
     ],
     "links": [
       {
-        "label": "GitHub Repository ↗",
+        "label": "GitHub Repository",
         "url": "https://github.com/m4cren/rivora-smart-villa"
       }
     ]
@@ -290,6 +301,8 @@ const projectCatalog = [
     "overview": "The system demonstrates small-scale industrial automation for food packaging applications. It integrates a load cell, motorized conveyor, embedded controller, OLED control interface, and servo-based sorting mechanism. Packages are measured and classified as underweight, accepted, or overweight based on a configurable target weight and tolerance.",
     "cover": {
       "src": "/images/projects/automatic-weight-sorting-system/cover.png",
+      "width": 1611,
+      "height": 976,
       "alt": "Automatic Weight Sorting System project cover",
       "revision": "3978746302d9"
     },
@@ -343,7 +356,7 @@ const projectCatalog = [
     ],
     "links": [
       {
-        "label": "GitHub Repository ↗",
+        "label": "GitHub Repository",
         "url": "https://github.com/m4cren/Automatic-Weight-Sorting-System"
       }
     ]
@@ -355,6 +368,8 @@ const projectCatalog = [
     "description": "A commissioned web application developed to support a student research project through structured data collection and a guided multi-step form.",
     "cover": {
       "src": "/images/projects/erythro-sensor/cover.png",
+      "width": 1774,
+      "height": 887,
       "alt": "Erythro Sensor project cover",
       "revision": "026bd97ab68f"
     },
@@ -376,11 +391,11 @@ const projectCatalog = [
     ],
     "links": [
       {
-        "label": "GitHub Repository ↗",
+        "label": "GitHub Repository",
         "url": "https://github.com/m4cren/erythro-sensor"
       },
       {
-        "label": "Live Website ↗",
+        "label": "Live Website",
         "url": "https://erythro-sensor.vercel.app/"
       }
     ]
@@ -431,10 +446,17 @@ const projectCatalog = [
     "title": "Who’s That Bio",
     "category": "Personal project",
     "description": "A real-time quiz application inspired by Who’s That Pokémon?",
-    "cover": {
-      "src": "/images/projects/whos-that-bio/cover.png",
-      "alt": "Who’s That Bio project cover"
+    "thumbnail": {
+      "variant": "whos-that-bio",
+      "images": [
+        { "src": "/images/projects/whos-that-bio/desktop-interface.png", "alt": "Who’s That Bio desktop quiz interface", "title": "Desktop quiz interface", "width": 669, "height": 382, "layerClassName": "bio-thumbnail-desktop" },
+        { "src": "/images/projects/whos-that-bio/mobile-interface.png", "alt": "Who’s That Bio mobile team readiness interface", "title": "Mobile quiz interface", "width": 442, "height": 860, "layerClassName": "project-thumbnail-cover-tile" }
+      ]
     },
+    "gallery": [
+      { "src": "/images/projects/whos-that-bio/desktop-interface.png", "alt": "Who’s That Bio desktop quiz interface", "title": "Desktop quiz interface", "width": 669, "height": 382 },
+      { "src": "/images/projects/whos-that-bio/mobile-interface.png", "alt": "Who’s That Bio mobile team readiness interface", "title": "Mobile quiz interface", "width": 442, "height": 860 }
+    ],
     "scope": "Interactive application development",
     "timeline": "July 2025",
     "sectionLabel": "Project overview",
@@ -567,21 +589,13 @@ export const blooPop: ProjectDetail = {
   "title": "Bloo Pop",
   "category": "Professional experience · Freelance",
   "description": "Frontend development for a creator-focused social platform.",
+  "cover": { "src": blooPopMedia.logo.src, "alt": blooPopMedia.logo.alt, "width": blooPopMedia.logo.width, "height": blooPopMedia.logo.height },
   "thumbnail": {
     "variant": "bloo-pop",
     "images": [
-      { ...blooPopMedia.landingPage, "layerClassName": "bloopop-thumbnail-landing" },
-      { ...blooPopMedia.messaging, "layerClassName": "bloopop-thumbnail-messaging" },
-        { ...blooPopMedia.creatorDashboard, "layerClassName": "bloopop-thumbnail-dashboard" },
-        { ...blooPopMedia.creatorProfile, "layerClassName": "bloopop-thumbnail-profile" }
+      { ...blooPopMedia.logo, "layerClassName": "bloopop-thumbnail-logo" }
     ]
   },
-  "gallery": [
-    blooPopMedia.landingPage,
-    blooPopMedia.creatorDashboard,
-    blooPopMedia.messaging,
-    blooPopMedia.creatorProfile
-  ],
   "scope": "Frontend Developer (Freelance)",
   "timeline": "September 2025 – Present",
   "sectionLabel": "Responsibilities",

@@ -8,7 +8,7 @@ export default function DetailPage({ project }: { project: ProjectDetail }) {
   return (
     <main className="wrap detail-page">
       <section className="detail-hero">
-        <Link className="textlink" href="/#work">← Back to selected work</Link>
+        <Link className="textlink" href="/#work">Back to selected work</Link>
         <div className="label">{project.category}</div>
         <h1>{project.title}<span>.</span></h1>
         <p className="intro">{project.description}</p>
@@ -53,7 +53,7 @@ export default function DetailPage({ project }: { project: ProjectDetail }) {
         <div className="sectionhead"><div><div className="label">Technical toolkit</div><h2>Technologies.</h2></div></div>
         <div className="tags detail-tags">{project.technologies.map(technology => <span className="tag" key={technology}>{technology}</span>)}</div>
       </section>
-      <section className="section contact"><div><h2>Explore more work.</h2><p>Engineering, software and independent projects.</p></div><Link className="btn secondary" href="/projects">All projects ↗</Link></section>
+      <section className="section contact"><div><h2>Explore more work.</h2><p>Engineering, software and independent projects.</p></div><Link className="btn secondary" href="/projects">All projects</Link></section>
     </main>
   );
 }

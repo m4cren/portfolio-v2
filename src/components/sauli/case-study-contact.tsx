@@ -7,7 +7,7 @@ export default function CaseStudyContact() {
         <div className="label">SAULI / 2026</div>
         <h2 style={{"marginTop": "10px"}}>Engineering in practice.</h2>
       </div>
-      <Link className="btn secondary" href="/">← Back to portfolio</Link>
+      <Link className="btn secondary" href="/">Back to portfolio</Link>
     </section>
   );
 }

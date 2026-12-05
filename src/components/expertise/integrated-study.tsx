@@ -18,7 +18,7 @@ export default function IntegratedStudy() {
             <div className="label">Mechanical CAD</div>
             <h3>Design the physical system.</h3>
             <p>3D modeling for component placement, mounting structures and practical hardware integration.</p>
-            <div className="study-links"><Link href="/expertise#expertise-06">Systems integration &amp; 3D design ↗</Link></div>
+            <div className="study-links"><Link href="/expertise#expertise-06">Systems integration &amp; 3D design</Link></div>
           </div>
         </article>
         <article className="study-card pcb">
@@ -27,7 +27,7 @@ export default function IntegratedStudy() {
             <div className="label">Electronics</div>
             <h3>Make hardware work.</h3>
             <p>Circuit schematics and PCB layouts for low-voltage control, signal routing and sensor interfaces.</p>
-            <div className="study-links"><Link href="/expertise#expertise-05">Electronics &amp; PCB design ↗</Link></div>
+            <div className="study-links"><Link href="/expertise#expertise-05">Electronics &amp; PCB design</Link></div>
           </div>
         </article>
         <article className="study-card code">
@@ -36,7 +36,7 @@ export default function IntegratedStudy() {
             <div className="label">Software &amp; AI</div>
             <h3>Bring intelligence to the system.</h3>
             <p>Applications, APIs and embedded control connect physical devices to digital workflows. AI integration adds image understanding and semantic matching.</p>
-            <div className="study-links"><Link href="/expertise#expertise-01">Software engineering ↗</Link><Link href="/expertise#expertise-02">AI integration ↗</Link></div>
+            <div className="study-links"><Link href="/expertise#expertise-01">Software engineering</Link><Link href="/expertise#expertise-02">AI integration</Link></div>
             <small>SAULI backend code</small>
           </div>
         </article>

@@ -19,7 +19,7 @@ export default function ProjectList() {
   return (
     <main className="wrap detail-page" id="projectsPage">
       <section className="detail-hero">
-        <Link className="textlink" href="/#work">← Back to portfolio</Link>
+        <Link className="textlink" href="/#work">Back to portfolio</Link>
         <div className="label">Selected and additional work</div>
         <h1>Projects<span>.</span></h1>
         <p className="intro">Personal, academic and commissioned projects across software and engineering.</p>
@@ -31,7 +31,7 @@ export default function ProjectList() {
 
             return (
               <article className={`workcard extra-work project-collection-card ${projectCardClass(index)}`} key={project.slug}>
-                <ProjectCardVisual href={href} priority={index < 2} project={project} />
+                <ProjectCardVisual href={href} priority={index < 2} project={project} shuffle />
                 <div className="project-collection-overlay">
                   <div className="label">{project.category}</div>
                   <h3>{project.title}</h3>
@@ -44,7 +44,7 @@ export default function ProjectList() {
       </section>
       <section className="section contact">
         <div><h2>Featured engineering work.</h2><p>Explore my multidisciplinary Computer Engineering thesis.</p></div>
-        <Link className="btn secondary" href="/sauli">Explore SAULI ↗</Link>
+        <Link className="btn secondary" href="/sauli">Explore SAULI</Link>
       </section>
     </main>
   );

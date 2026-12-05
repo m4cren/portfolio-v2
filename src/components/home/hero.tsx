@@ -7,9 +7,9 @@ export default function Hero() {
     <section className="hero" id="home">
       <div>
         <div className="label">COMPUTER ENGINEERING</div>
-        <h1>Engineering<br />across <span>hardware<br />&amp; software.</span></h1>
+        <h1>Engineering across <span>hardware &amp; software.</span></h1>
         <p className="intro">Computer Engineering student and software developer. I build AI-enabled applications, embedded systems and connected devices — from circuit design to intelligent software integration.</p>
-        <div className="actions"><Link className="btn" href="/#work">Explore my work <span>↘</span></Link><a className="btn secondary" href="/documents/Rainier_Reyes_CV.pdf" target="_blank" rel="noopener noreferrer">View CV ↗</a></div>
+        <div className="actions"><Link className="btn" href="/#work">Explore my work</Link><a className="btn secondary" href="/documents/Rainier_Reyes_CV.pdf" target="_blank" rel="noopener noreferrer">View CV</a></div>
       </div>
       <HeroMotion>
         <div className="stage-grid" />

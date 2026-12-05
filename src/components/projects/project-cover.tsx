@@ -20,7 +20,7 @@ export default function ProjectCover({ project, priority = false, sizes = "(max-
   const imageSrc = project.cover.revision ? `${project.cover.src}?v=${project.cover.revision}` : project.cover.src;
 
   return (
-    <div className="project-cover">
+    <div className={`project-cover project-cover--${project.slug}`}>
       <Image
         className="project-cover-image"
         src={imageSrc}

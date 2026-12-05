@@ -9,7 +9,7 @@ export default function SiteFooter() {
     <footer className={dark ? "footer-shell expertise-footer" : "footer-shell"}>
       <div className="wrap footer">
         <span>© 2026 Rainier Reyes</span>
-        <Link href="/">Back to home ↑</Link>
+        <Link href="/">Back to home</Link>
       </div>
     </footer>
   );

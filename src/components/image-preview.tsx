@@ -11,7 +11,7 @@ export default function ImagePreview({ asset, title, alt }: { asset: AssetKey; t
     <>
       <button className="doc-media" type="button" data-image-title={title} aria-label={`Enlarge ${title}`} aria-haspopup="dialog" onClick={() => ref.current?.showModal()}><AssetImage asset={asset} alt={alt} /></button>
       <dialog ref={ref} className="asset-viewer" aria-labelledby={heading} onClick={event => { if (event.target === event.currentTarget) ref.current?.close(); }}>
-        <div className="asset-bar"><strong id={heading}>{title}</strong><button type="button" onClick={() => ref.current?.close()}>Close ×</button></div>
+        <div className="asset-bar"><strong id={heading}>{title}</strong><button aria-label={`Close ${title} preview`} type="button" onClick={() => ref.current?.close()}><span>Close</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
         <AssetImage asset={asset} alt={alt} />
       </dialog>
     </>
