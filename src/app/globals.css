@@ -4972,3 +4972,57 @@ video {
   grid-template-rows: repeat(5,minmax(0,1fr));
   gap: clamp(5px,.75vw,10px);
 }
+
+/* Keep the native in-page work link and all hero artwork usable on mobile. */
+#work {
+  scroll-margin-top: 0;
+}
+
+/* Match the static hardware previews, without changing the Projects shuffle. */
+#work .project-card-visual--bloo-pop {
+  background: #d9d9d6;
+}
+#work .project-card-visual--bloo-pop .project-thumbnail-stage::before {
+  display: block;
+}
+#work .project-card-visual--bloo-pop .bloopop-thumbnail-logo {
+  background: transparent;
+}
+
+@media (max-width: 700px) {
+  .hero-stage {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1 / 1.16;
+    margin-top: 10px;
+    overflow: visible;
+  }
+  .hero-stage .stage-grid {
+    inset: 18% 3% 12%;
+  }
+  .hero-stage .stage-orbit {
+    inset: 3% 5% 15%;
+  }
+  .hero-stage .stage-plane img {
+    height: auto;
+  }
+  .hero-stage .code-plane {
+    top: 3%;
+    right: 5%;
+    width: 63%;
+  }
+  .hero-stage .cad-plane {
+    top: 28%;
+    left: 5%;
+    width: 55%;
+  }
+  .hero-stage .pcb-plane {
+    top: 49%;
+    right: 5%;
+    width: 48%;
+  }
+  .hero-stage .stage-caption {
+    bottom: 0;
+    padding-top: 10px;
+  }
+}

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import AssetImage from "@/components/asset-image";
 import HeroMotion from "@/components/hero-motion";
 
@@ -9,7 +8,7 @@ export default function Hero() {
         <div className="label">COMPUTER ENGINEERING</div>
         <h1>Engineering across <span>hardware &amp; software.</span></h1>
         <p className="intro">Computer Engineering student and software developer. I build AI-enabled applications, embedded systems and connected devices — from circuit design to intelligent software integration.</p>
-        <div className="actions"><Link className="btn" href="/#work">Explore my work</Link><a className="btn secondary" href="/documents/Rainier_Reyes_CV.pdf" target="_blank" rel="noopener noreferrer">View CV</a></div>
+        <div className="actions"><a className="btn" href="#work">Explore my work</a><a className="btn secondary" href="/documents/Rainier_Reyes_CV.pdf" target="_blank" rel="noopener noreferrer">View CV</a></div>
       </div>
       <HeroMotion>
         <div className="stage-grid" />
