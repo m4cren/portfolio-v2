@@ -3252,6 +3252,42 @@ html.scroll-reveal-ready {
   transform: rotate(-1.2deg);
 }
 
+.project-card-visual--automatic-weight-sorting-system {
+  background: #d9d9d6;
+}
+
+.automatic-thumbnail-render {
+  z-index: 1;
+  top: 14%;
+  left: 3%;
+  width: 59%;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: rotate(-1.5deg);
+}
+
+.automatic-thumbnail-render img {
+  filter: drop-shadow(0 16px 16px #1115);
+}
+
+.automatic-thumbnail-award {
+  z-index: 2;
+  top: 7%;
+  right: 3%;
+  width: 39%;
+  transform: rotate(3deg);
+}
+
+.automatic-thumbnail-pcb {
+  z-index: 3;
+  right: 7%;
+  bottom: 7%;
+  width: 41%;
+  transform: rotate(-3deg);
+}
+
 #projectsPage .project-collection-grid {
   grid-template-columns: repeat(6,minmax(0,1fr));
   gap: clamp(20px,2vw,24px);
@@ -3517,6 +3553,31 @@ html.scroll-reveal-ready {
   left: 7%;
   width: 86%;
   transform: rotate(-1.5deg);
+}
+
+#projectsPage .project-card-visual--automatic-weight-sorting-system {
+  background: #c9c9c6;
+}
+
+#projectsPage .automatic-thumbnail-render {
+  top: 11%;
+  left: -13%;
+  width: 93%;
+  transform: rotate(-2deg);
+}
+
+#projectsPage .automatic-thumbnail-award {
+  top: 5%;
+  right: -7%;
+  width: 51%;
+  transform: rotate(4deg);
+}
+
+#projectsPage .automatic-thumbnail-pcb {
+  right: 1%;
+  bottom: 7%;
+  width: 56%;
+  transform: rotate(-3deg);
 }
 
 .project-detail-lead {

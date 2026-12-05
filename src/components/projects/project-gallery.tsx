@@ -4,17 +4,26 @@ import type { ProjectMediaImage } from "@/data/projects";
 interface ProjectGalleryProps {
   projectTitle: string;
   images: readonly ProjectMediaImage[];
+  label?: string;
+  heading?: string;
+  description?: string;
 }
 
-export default function ProjectGallery({ projectTitle, images }: ProjectGalleryProps) {
+export default function ProjectGallery({
+  projectTitle,
+  images,
+  label = "Project interfaces",
+  heading = "Interface showcase.",
+  description = "Original project screens shown at their natural proportions. Select an image to view it at full resolution.",
+}: ProjectGalleryProps) {
   return (
     <section className="section project-interface-gallery" aria-labelledby="project-interface-heading">
       <div className="sectionhead">
         <div>
-          <div className="label">Project interfaces</div>
-          <h2 id="project-interface-heading">Interface showcase.</h2>
+          <div className="label">{label}</div>
+          <h2 id="project-interface-heading">{heading}</h2>
         </div>
-        <p>Original project screens shown at their natural proportions. Select an image to view it at full resolution.</p>
+        <p>{description}</p>
       </div>
       <div className="project-interface-grid">
         {images.map(image => {

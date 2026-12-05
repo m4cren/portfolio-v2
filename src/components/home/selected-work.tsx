@@ -31,7 +31,7 @@ const sauliScreenshots = [
 ] satisfies readonly ProjectThumbnailImage[];
 
 export default function SelectedWork() {
-  const equityOs = projects.find(project => project.slug === "equity-os")!;
+  const automaticWeightSorter = projects.find(project => project.slug === "automatic-weight-sorting-system")!;
 
   return (
     <section className="section" id="work">
@@ -68,11 +68,11 @@ export default function SelectedWork() {
           <Link className="textlink" href="/experience/bloo-pop">View experience ↗</Link>
         </article>
         <article className="workcard extra-work">
-          <ProjectCardVisual href="/projects/equity-os" project={equityOs} />
-          <div className="label">Personal project</div>
-          <h3>Equity OS</h3>
-          <p>A desktop financial-management and trading-journal application.</p>
-          <Link className="textlink" href="/projects/equity-os">View project ↗</Link>
+          <ProjectCardVisual href="/projects/automatic-weight-sorting-system" project={automaticWeightSorter} />
+          <div className="label">Academic embedded systems project</div>
+          <h3>Automatic Weight Sorting System</h3>
+          <p>An ESP32-based prototype for automated package weighing, classification and mechanical sorting.</p>
+          <Link className="textlink" href="/projects/automatic-weight-sorting-system">View project ↗</Link>
         </article>
       </div>
       <div className="all-work-link"><Link className="btn secondary" href="/projects">View all projects ↗</Link></div>

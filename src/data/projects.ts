@@ -20,6 +20,11 @@ export interface ProjectDetail {
   links: { label: string; url: string }[];
   thumbnail?: ProjectThumbnailConfig;
   gallery?: readonly ProjectMediaImage[];
+  galleryPresentation?: {
+    label: string;
+    heading: string;
+    description: string;
+  };
 }
 
 export interface ProjectMediaImage {
@@ -36,7 +41,7 @@ export interface ProjectThumbnailLayer extends ProjectMediaImage {
 }
 
 export interface ProjectThumbnailConfig {
-  variant: "bloo-pop" | "equity-os" | "metafeast" | "getlean" | "game-hub";
+  variant: "bloo-pop" | "equity-os" | "metafeast" | "getlean" | "game-hub" | "automatic-weight-sorting-system";
   images: readonly ProjectThumbnailLayer[];
 }
 
@@ -167,6 +172,54 @@ const gameHubMedia = {
   },
 } as const satisfies Record<string, ProjectMediaImage>;
 
+const rivoraMedia = {
+  projectBoard: {
+    src: "/images/projects/rivora-smart-villa/project-board.png",
+    alt: "RIVORA Smart Villa project board showing the physical model, floor plans, controller board, objectives, and hardware components",
+    title: "Project design and hardware board",
+    width: 1536,
+    height: 2048,
+  },
+} as const satisfies Record<string, ProjectMediaImage>;
+
+const automaticWeightMedia = {
+  render: {
+    src: "/images/projects/automatic-weight-sorting-system/cover.png",
+    alt: "Automatic Weight Sorting System prototype render",
+    title: "Project render",
+    width: 1611,
+    height: 976,
+  },
+  cadOverview: {
+    src: "/images/projects/automatic-weight-sorting-system/cad-system-overview.png",
+    alt: "Front three-quarter CAD view of the Automatic Weight Sorting System assembly",
+    title: "Front assembly CAD view",
+    width: 1353,
+    height: 891,
+  },
+  cadDetail: {
+    src: "/images/projects/automatic-weight-sorting-system/cad-sorting-mechanism.png",
+    alt: "Rear three-quarter CAD view of the Automatic Weight Sorting System assembly",
+    title: "Rear assembly CAD view",
+    width: 1327,
+    height: 858,
+  },
+  pcbLayout: {
+    src: "/images/projects/automatic-weight-sorting-system/pcb-layout.png",
+    alt: "Printed circuit board trace layout for the Automatic Weight Sorting System",
+    title: "PCB trace layout",
+    width: 523,
+    height: 381,
+  },
+  certificate: {
+    src: "/images/projects/automatic-weight-sorting-system/best-hardware-design-certificate.png",
+    alt: "Best Hardware Design certificate awarded to the Automatic Weight Sorting System project team",
+    title: "Best Hardware Design certificate",
+    width: 1448,
+    height: 1086,
+  },
+} as const satisfies Record<string, ProjectMediaImage>;
+
 const projectOrder = [
   "equity-os",
   "metafeast",
@@ -189,6 +242,12 @@ const projectCatalog = [
       "src": "/images/projects/rivora-smart-villa/cover.png",
       "alt": "RIVORA Smart Villa project cover",
       "revision": "5f2eaab8a274"
+    },
+    "gallery": [rivoraMedia.projectBoard],
+    "galleryPresentation": {
+      "label": "Project documentation",
+      "heading": "Design and hardware overview.",
+      "description": "The original RIVORA project board documents the completed architectural model, floor plans, custom controller board, objectives, and integrated hardware. Select the image to view it at full resolution."
     },
     "scope": "Embedded Systems & IoT",
     "scopeLabel": "Category",
@@ -234,6 +293,25 @@ const projectCatalog = [
       "alt": "Automatic Weight Sorting System project cover",
       "revision": "3978746302d9"
     },
+    "thumbnail": {
+      "variant": "automatic-weight-sorting-system",
+      "images": [
+        { ...automaticWeightMedia.render, "layerClassName": "automatic-thumbnail-render" },
+        { ...automaticWeightMedia.certificate, "layerClassName": "automatic-thumbnail-award" },
+        { ...automaticWeightMedia.pcbLayout, "layerClassName": "automatic-thumbnail-pcb" }
+      ]
+    },
+    "gallery": [
+      automaticWeightMedia.cadOverview,
+      automaticWeightMedia.cadDetail,
+      automaticWeightMedia.pcbLayout,
+      automaticWeightMedia.certificate
+    ],
+    "galleryPresentation": {
+      "label": "Design documentation & recognition",
+      "heading": "Hardware design evidence.",
+      "description": "CAD assembly views of the sorting prototype, its PCB layout, and the project team’s Best Hardware Design recognition. Select an image to view it at full resolution."
+    },
     "scope": "Embedded Systems & Industrial Automation",
     "scopeLabel": "Category",
     "sectionLabel": "Project overview",
@@ -247,7 +325,8 @@ const projectCatalog = [
       "Servo-controlled sorting mechanism",
       "OLED control interface",
       "Joystick-based configuration",
-      "Dedicated start and stop controls"
+      "Dedicated start and stop controls",
+      "Best Hardware Design recognition at the Robotic Solutions for Food Industry Resilience Gaps Project Exhibit"
     ],
     "note": "Developed as an academic embedded-systems prototype for small-scale food-package sorting.",
     "technologies": [
